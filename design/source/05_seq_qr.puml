@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+title Sequence Diagram - Scan QR and pay
+actor Payer
+actor Receiver
+participant "Scan page (camera)" as UI
+participant "POST /api/qr/resolve" as R
+participant "POST /api/qr/pay" as P
+database "TiDB" as DB
+Receiver -> Receiver : opens My QR (BANKPAY:token)
+Payer -> UI : point camera at QR
+UI -> UI : parse text (BANKPAY:<token>)
+UI -> R : payload
+R -> DB : SELECT account, user FROM qr_codes WHERE qr_token = ?
+DB --> R : receiver
+R --> UI : name + masked account (******1234)
+Payer -> UI : amount, note, password
+UI -> P : payload, amount, note, password
+P -> P : verify password, rate limit
+P -> DB : resolve token again (never trust the client account number)
+P -> DB : same atomic transaction as a normal transfer\n(type QR_PAY)
+DB --> P : committed
+P --> UI : 200 success
+UI --> Payer : receipt
+@enduml

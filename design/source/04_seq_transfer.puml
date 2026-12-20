@@ -1,0 +1,40 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+title Sequence Diagram - Transfer money (atomic)
+actor Customer
+participant "Transfer page" as UI
+participant "POST /api/transfer" as API
+participant RateLimiter as RL
+database "TiDB" as DB
+Customer -> UI : account no, amount, note, password
+UI -> API : request + session cookie
+API -> API : verify JWT, re-read role and status from DB
+API -> API : validate input (parseTransferInput)
+API -> RL : getLockSeconds("transfer|userId")
+API -> DB : SELECT password_hash (sender)
+API -> API : bcrypt.compare
+alt wrong password
+  API -> RL : recordFailure
+  API --> UI : 403 Wrong password
+else correct password
+  API -> DB : BEGIN
+  API -> DB : SELECT accounts FOR UPDATE (ascending account_id)
+  alt receiver missing, not ACTIVE, or same as sender
+    API -> DB : ROLLBACK
+    API --> UI : 400 / 404 message
+  else ok
+    API -> DB : UPDATE sender SET balance = balance - ? WHERE balance >= ?
+    alt 0 rows changed (not enough money)
+      API -> DB : ROLLBACK
+      API --> UI : 400 Insufficient balance
+    else debit done
+      API -> DB : UPDATE receiver SET balance = balance + ?
+      API -> DB : INSERT transactions (TRANSFER, SUCCESS)
+      API -> DB : COMMIT
+      API --> UI : 200 transaction id, new balance
+      UI --> Customer : success message
+    end
+  end
+end
+@enduml

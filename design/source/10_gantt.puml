@@ -1,0 +1,21 @@
+@startgantt
+title GKR Bank - Project Gantt Chart (dates reconstructed from commit history; Sprint 4 planned)
+projectscale weekly
+Project starts 2026-10-18
+-- Sprint 1 --
+[S1 Setup, DB schema, login/logout] as [t1] starts 2026-10-18 and lasts 2 days
+[S1 Customer dashboard, transfer] as [t2] starts 2026-10-20 and lasts 2 days
+[S1 Transaction history, review] as [t3] starts 2026-10-21 and lasts 1 day
+-- Sprint 2 --
+[S2 QR Pay] as [t4] starts 2026-10-22 and lasts 2 days
+[S2 Admin customers, cash, audit log] as [t5] starts 2026-10-22 and lasts 3 days
+[S2 Deploy to Vercel] as [t6] starts 2026-10-24 and lasts 1 day
+-- Sprint 3 --
+[S3 PWA and iPhone fixes] as [t7] starts 2026-10-25 and lasts 3 days
+[S3 Offline page, settings, polish] as [t8] starts 2026-10-27 and lasts 2 days
+[S3 Admin reset customer password] as [t9] starts 2026-10-29 and lasts 1 day
+-- Sprint 4 (planned) --
+[S4 Documentation and UML] as [t10] starts 2026-12-20 and lasts 3 days
+[S4 Test cases and UAT] as [t11] starts 2026-12-22 and lasts 4 days
+[S4 Customer support page] as [t12] starts 2026-12-26 and lasts 8 days
+@endgantt

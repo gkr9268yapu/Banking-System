@@ -1,0 +1,35 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+title Activity Diagram - Transfer money
+start
+:Enter receiver account number;
+:Look up receiver (name and masked number);
+:Enter amount, note and own password;
+if (Input valid?) then (no)
+  :Show message;
+  stop
+endif
+if (Password correct and not locked?) then (no)
+  :Show error;
+  stop
+endif
+:Begin transaction;
+:Lock both accounts (ascending id);
+if (Receiver ACTIVE and different account?) then (no)
+  :Rollback;
+  :Show error;
+  stop
+endif
+if (Balance >= amount?) then (no)
+  :Rollback;
+  :Show "Insufficient balance";
+  stop
+endif
+:Debit sender;
+:Credit receiver;
+:Insert transaction record;
+:Commit;
+:Show success;
+stop
+@enduml

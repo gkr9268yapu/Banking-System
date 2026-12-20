@@ -1,0 +1,59 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+title GKR Bank - Use Case Diagram
+actor Customer
+actor Admin
+rectangle "GKR Bank System" {
+  usecase "Log in" as UC1
+  usecase "Log out" as UC2
+  usecase "View dashboard" as UC3
+  usecase "Transfer money" as UC4
+  usecase "Look up receiver" as UC5
+  usecase "Confirm with password" as UC6
+  usecase "View transaction history" as UC7
+  usecase "View account and copy\naccount number" as UC8
+  usecase "Show my QR code" as UC9
+  usecase "Scan QR and pay" as UC10
+  usecase "Resolve QR to receiver" as UC11
+  usecase "Change own password" as UC12
+  usecase "View admin dashboard" as UC13
+  usecase "Manage customers" as UC14
+  usecase "Create customer" as UC15
+  usecase "Block / unblock,\ndeactivate / reactivate,\nsoft delete" as UC16
+  usecase "Reset customer password" as UC17
+  usecase "Deposit / withdraw cash" as UC18
+  usecase "View all transactions" as UC19
+  usecase "View audit log" as UC20
+  usecase "Write audit log entry" as UC21
+}
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC7
+Customer --> UC8
+Customer --> UC9
+Customer --> UC10
+Customer --> UC12
+Admin --> UC1
+Admin --> UC2
+Admin --> UC13
+Admin --> UC14
+Admin --> UC18
+Admin --> UC19
+Admin --> UC20
+Admin --> UC12
+UC4 ..> UC5 : <<include>>
+UC4 ..> UC6 : <<include>>
+UC10 ..> UC11 : <<include>>
+UC10 ..> UC6 : <<include>>
+UC14 ..> UC15 : <<extend>>
+UC14 ..> UC16 : <<extend>>
+UC14 ..> UC17 : <<extend>>
+UC16 ..> UC21 : <<include>>
+UC17 ..> UC21 : <<include>>
+UC15 ..> UC21 : <<include>>
+UC18 ..> UC21 : <<include>>
+@enduml
