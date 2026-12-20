@@ -1,0 +1,121 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+title GKR Bank - Class Diagram
+enum Role {
+ ADMIN
+ CUSTOMER
+}
+enum UserStatus {
+ ACTIVE
+ BLOCKED
+ DEACTIVATED
+ DELETED
+}
+enum AccountStatus {
+ ACTIVE
+ FROZEN
+ CLOSED
+}
+enum TxnType {
+ TRANSFER
+ QR_PAY
+ DEPOSIT
+ WITHDRAW
+}
+enum TxnStatus {
+ SUCCESS
+ FAILED
+}
+class User {
+ - userId : int
+ - fullName : string
+ - email : string
+ - phone : string
+ - passwordHash : string
+ - role : Role
+ - status : UserStatus
+ - createdAt : datetime
+ + verifyPassword(plain) : bool
+ + canLogIn() : bool
+}
+class Account {
+ - accountId : int
+ - accountNumber : string
+ - balance : decimal(15,2)
+ - status : AccountStatus
+ - createdAt : datetime
+ + hasEnough(amount) : bool
+}
+class Transaction {
+ - txnId : bigint
+ - amount : decimal(15,2)
+ - type : TxnType
+ - status : TxnStatus
+ - note : string
+ - createdAt : datetime
+}
+class QrCode {
+ - qrId : int
+ - qrToken : string
+ - createdAt : datetime
+ + payload() : string
+}
+class AdminAuditLog {
+ - logId : int
+ - action : string
+ - details : string
+ - createdAt : datetime
+}
+class AuthService {
+ + login(email, password) : Session
+ + logout()
+ + changePassword(current, new)
+}
+class TransferService {
+ + transfer(fromUser, toAccountNo, amount, note, password)
+}
+class QrService {
+ + myQr(userId) : QrCode
+ + resolve(token) : ReceiverPreview
+ + pay(token, amount, note, password)
+}
+class AdminCustomerService {
+ + list(search, filter)
+ + create(data)
+ + changeStatus(userId, action)
+ + resetPassword(userId, newPassword, adminPassword)
+}
+class CashService {
+ + deposit(userId, amount, note)
+ + withdraw(userId, amount, note)
+}
+class RateLimiter {
+ + getLockSeconds(key) : int
+ + recordFailure(key)
+ + clearFailures(key)
+}
+User "1" -- "1" Account : owns
+Account "1" -- "1" QrCode : has
+Account "1" -- "0..*" Transaction : sends (from)
+Account "1" -- "0..*" Transaction : receives (to)
+User "1" -- "0..*" AdminAuditLog : performs (admin)
+User "1" -- "0..*" AdminAuditLog : is target of
+User ..> Role
+User ..> UserStatus
+Account ..> AccountStatus
+Transaction ..> TxnType
+Transaction ..> TxnStatus
+AuthService ..> User
+AuthService ..> RateLimiter
+TransferService ..> Account
+TransferService ..> Transaction
+TransferService ..> RateLimiter
+QrService ..> QrCode
+QrService ..> TransferService
+AdminCustomerService ..> User
+AdminCustomerService ..> AdminAuditLog
+CashService ..> Transaction
+CashService ..> AdminAuditLog
+@enduml

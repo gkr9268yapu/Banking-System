@@ -1,0 +1,34 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+title Activity Diagram - Login and role routing
+start
+:Open the login page;
+:Enter email and password;
+if (Input valid?) then (no)
+  :Show format error;
+  stop
+endif
+if (Locked out?) then (yes)
+  :Show "too many failed attempts";
+  stop
+endif
+:Find user by email and check password with bcrypt;
+if (Unknown email, wrong password or DELETED?) then (yes)
+  :Record failure;
+  :Show "Invalid email or password";
+  stop
+endif
+if (Status is ACTIVE?) then (no)
+  :Show "blocked or deactivated, contact the bank";
+  stop
+endif
+:Clear failures;
+:Create 8 hour session cookie;
+if (Role = ADMIN?) then (yes)
+  :Open admin dashboard;
+else (no)
+  :Open customer dashboard;
+endif
+stop
+@enduml

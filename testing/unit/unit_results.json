@@ -1,0 +1,407 @@
+{
+  "ranAt": "2026-12-20T14:47:15.746Z",
+  "total": 40,
+  "passed": 40,
+  "rows": [
+    {
+      "id": "UT-01",
+      "file": "lib/money.ts",
+      "objective": "A whole-number amount is turned into text with 2 decimals",
+      "technique": "Equivalence partitioning (valid)",
+      "input": "parseAmount(\"250\")",
+      "expected": "\"250.00\"",
+      "actual": "\"250.00\"",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-02",
+      "file": "lib/money.ts",
+      "objective": "One decimal is padded to 2 decimals",
+      "technique": "Equivalence partitioning (valid)",
+      "input": "parseAmount(\"250.5\")",
+      "expected": "\"250.50\"",
+      "actual": "\"250.50\"",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-03",
+      "file": "lib/money.ts",
+      "objective": "Leading zeros are removed",
+      "technique": "Boundary value analysis",
+      "input": "parseAmount(\"0007.5\")",
+      "expected": "\"7.50\"",
+      "actual": "\"7.50\"",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-04",
+      "file": "lib/money.ts",
+      "objective": "Zero is refused (amount must be above 0)",
+      "technique": "Boundary value analysis",
+      "input": "parseAmount(\"0\") and parseAmount(\"0.00\")",
+      "expected": "[null,null]",
+      "actual": "[null,null]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-05",
+      "file": "lib/money.ts",
+      "objective": "The smallest valid amount, one cent, is accepted",
+      "technique": "Boundary value analysis",
+      "input": "parseAmount(\"0.01\")",
+      "expected": "\"0.01\"",
+      "actual": "\"0.01\"",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-06",
+      "file": "lib/money.ts",
+      "objective": "A negative amount is refused",
+      "technique": "Equivalence partitioning (invalid)",
+      "input": "parseAmount(\"-5\")",
+      "expected": "null",
+      "actual": "null",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-07",
+      "file": "lib/money.ts",
+      "objective": "More than 2 decimals is refused (no rounding of money)",
+      "technique": "Boundary value analysis",
+      "input": "parseAmount(\"2.505\")",
+      "expected": "null",
+      "actual": "null",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-08",
+      "file": "lib/money.ts",
+      "objective": "Letters, empty text and scientific notation are refused",
+      "technique": "Error guessing",
+      "input": "parseAmount(\"abc\"), parseAmount(\"\"), parseAmount(\"1e3\")",
+      "expected": "[null,null,null]",
+      "actual": "[null,null,null]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-09",
+      "file": "lib/money.ts",
+      "objective": "13 digits is the largest accepted whole part, 14 digits is refused",
+      "technique": "Boundary value analysis",
+      "input": "parseAmount(\"1234567890123\") and parseAmount(\"12345678901234\")",
+      "expected": "[\"1234567890123.00\",null]",
+      "actual": "[\"1234567890123.00\",null]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-10",
+      "file": "lib/money.ts",
+      "objective": "Balance equal to the amount is enough; one cent less is not",
+      "technique": "Boundary value analysis",
+      "input": "hasEnough(\"100.00\",\"100.00\"), hasEnough(\"99.99\",\"100.00\")",
+      "expected": "[true,false]",
+      "actual": "[true,false]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-11",
+      "file": "lib/money.ts",
+      "objective": "Money text is shown with currency symbol, commas and 2 decimals",
+      "technique": "Equivalence partitioning (valid)",
+      "input": "formatMoneyString(\"5000.00\"), formatMoneyString(\"-250.5\"), formatMoneyString(\"1185\", {showPlus:true})",
+      "expected": "[\"$5,000.00\",\"-$250.50\",\"+$1,185.00\"]",
+      "actual": "[\"$5,000.00\",\"-$250.50\",\"+$1,185.00\"]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-12",
+      "file": "lib/money.ts",
+      "objective": "moneySign classifies positive, negative and zero, and rejects bad text",
+      "technique": "Equivalence partitioning",
+      "input": "moneySign(\"5.00\"), moneySign(\"-1\"), moneySign(\"0.00\"), moneySign(\"x\")",
+      "expected": "[\"positive\",\"negative\",\"zero\",\"throws\"]",
+      "actual": "[\"positive\",\"negative\",\"zero\",\"throws\"]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-13",
+      "file": "lib/validators.ts",
+      "objective": "Email format check accepts a normal email and refuses broken ones",
+      "technique": "Equivalence partitioning",
+      "input": "isValidEmail(\"ram@bank.test\"), isValidEmail(\"ram@bank\"), isValidEmail(\"ram bank@x.com\")",
+      "expected": "[true,false,false]",
+      "actual": "[true,false,false]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-14",
+      "file": "lib/validators.ts",
+      "objective": "Account number must be exactly 10 digits",
+      "technique": "Boundary value analysis",
+      "input": "\"1000000001\", \"123456789\", \"12345678901\", \"10000000a1\"",
+      "expected": "[true,false,false,false]",
+      "actual": "[true,false,false,false]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-15",
+      "file": "lib/validators.ts",
+      "objective": "Password length is limited to 72 bytes (the bcrypt limit), counted in bytes not letters",
+      "technique": "Boundary value analysis",
+      "input": "lengths: \"\" , 72 x \"a\", 73 x \"a\", 37 x \"é\" (74 bytes)",
+      "expected": "[false,true,false,false]",
+      "actual": "[false,true,false,false]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-16",
+      "file": "lib/validators.ts",
+      "objective": "Login input: email is trimmed and lower-cased",
+      "technique": "Equivalence partitioning (valid)",
+      "input": "parseLoginInput({email:\"  Ram@Bank.TEST \", password:\"Test1234!\"})",
+      "expected": "{\"ok\":true,\"value\":{\"email\":\"ram@bank.test\",\"password\":\"Test1234!\"}}",
+      "actual": "{\"ok\":true,\"value\":{\"email\":\"ram@bank.test\",\"password\":\"Test1234!\"}}",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-17",
+      "file": "lib/validators.ts",
+      "objective": "Login input with non-text values or a bad email is refused",
+      "technique": "Error guessing",
+      "input": "password = 12345, email = {}, email \"nope\"",
+      "expected": "[{\"ok\":false,\"error\":\"Please enter a valid email and password.\"},{\"ok\":false,\"error\":\"Please enter a valid email and password.\"},{\"ok\":false,\"error\":\"Please enter a valid email and password.\"}]",
+      "actual": "[{\"ok\":false,\"error\":\"Please enter a valid email and password.\"},{\"ok\":false,\"error\":\"Please enter a valid email and password.\"},{\"ok\":false,\"error\":\"Please enter a valid email and password.\"}]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-18",
+      "file": "lib/validators.ts",
+      "objective": "A valid transfer request is cleaned (amount text, note trimmed)",
+      "technique": "Equivalence partitioning (valid)",
+      "input": "{toAccountNumber:\"1000000002\", amount:\"25.5\", note:\"  lunch \", password}",
+      "expected": "{\"ok\":true,\"value\":{\"toAccountNumber\":\"1000000002\",\"amount\":\"25.50\",\"note\":\"lunch\",\"password\":\"Test1234!\"}}",
+      "actual": "{\"ok\":true,\"value\":{\"toAccountNumber\":\"1000000002\",\"amount\":\"25.50\",\"note\":\"lunch\",\"password\":\"Test1234!\"}}",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-19",
+      "file": "lib/validators.ts",
+      "objective": "Transfer: bad account, bad amount, number instead of text, long note and missing password are each refused",
+      "technique": "Error guessing",
+      "input": "account \"123\"; amount \"0\"; amount 5 (number); note 256 chars; no password",
+      "expected": "[\"Enter a valid 10 digit account number.\",\"Enter an amount above 0 with at most 2 decimals.\",\"Enter an amount above 0 with at most 2 decimals.\",\"The note can be at most 255 characters.\",\"Enter your password to confirm the transfer.\"]",
+      "actual": "[\"Enter a valid 10 digit account number.\",\"Enter an amount above 0 with at most 2 decimals.\",\"Enter an amount above 0 with at most 2 decimals.\",\"The note can be at most 255 characters.\",\"Enter your password to confirm the transfer.\"]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-20",
+      "file": "lib/validators.ts",
+      "objective": "The note may be empty (stored as null) and 255 characters is the largest accepted note",
+      "technique": "Boundary value analysis",
+      "input": "note \"\" and note of 255 characters",
+      "expected": "[null,255]",
+      "actual": "[null,255]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-21",
+      "file": "lib/validators.ts",
+      "objective": "Create-customer form: valid data is accepted and cleaned",
+      "technique": "Equivalence partitioning (valid)",
+      "input": "{fullName:\" Ayesha Rai \", email:\"AYESHA@bank.test\", phone:\"+977 98-1234\", password:\"Secret123\"}",
+      "expected": "{\"ok\":true,\"value\":{\"fullName\":\"Ayesha Rai\",\"email\":\"ayesha@bank.test\",\"phone\":\"+977 98-1234\",\"password\":\"Secret123\"}}",
+      "actual": "{\"ok\":true,\"value\":{\"fullName\":\"Ayesha Rai\",\"email\":\"ayesha@bank.test\",\"phone\":\"+977 98-1234\",\"password\":\"Secret123\"}}",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-22",
+      "file": "lib/validators.ts",
+      "objective": "Create-customer form: 1-letter name, bad email, 7-character password and bad phone are refused",
+      "technique": "Boundary value analysis",
+      "input": "name \"A\"; email \"x\"; password \"1234567\"; phone \"ab\"",
+      "expected": "[\"Enter the full name (2 to 100 characters).\",\"Enter a valid email address.\",\"The password must be 8 to 72 characters.\",\"Enter a valid phone number (5 to 20 digits).\"]",
+      "actual": "[\"Enter the full name (2 to 100 characters).\",\"Enter a valid email address.\",\"The password must be 8 to 72 characters.\",\"Enter a valid phone number (5 to 20 digits).\"]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-23",
+      "file": "lib/validators.ts",
+      "objective": "Cash input: customer id as digit text is accepted; unknown type, id 0 and bad amount are refused",
+      "technique": "Equivalence partitioning",
+      "input": "{userId:\"7\", type:\"DEPOSIT\", amount:\"100\"}; type \"GIFT\"; userId 0; amount \"-1\"",
+      "expected": "[{\"ok\":true,\"value\":{\"userId\":7,\"kind\":\"DEPOSIT\",\"amount\":\"100.00\",\"note\":null}},\"Choose deposit or withdraw.\",\"Choose a customer.\",\"Enter an amount above 0 with at most 2 decimals.\"]",
+      "actual": "[{\"ok\":true,\"value\":{\"userId\":7,\"kind\":\"DEPOSIT\",\"amount\":\"100.00\",\"note\":null}},\"Choose deposit or withdraw.\",\"Choose a customer.\",\"Enter an amount above 0 with at most 2 decimals.\"]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-24",
+      "file": "lib/qrValidators.ts",
+      "objective": "A scanned QR text BANKPAY:<token> gives back the token",
+      "technique": "Equivalence partitioning (valid)",
+      "input": "\"BANKPAY:\" + 32 x \"a\"",
+      "expected": "{\"ok\":true,\"value\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+      "actual": "{\"ok\":true,\"value\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-25",
+      "file": "lib/qrValidators.ts",
+      "objective": "QR text with wrong prefix, no token, bad characters, 65-character token or a number is refused",
+      "technique": "Error guessing",
+      "input": "\"PAY:abc12345\", \"BANKPAY:\", \"BANKPAY:' OR 1=1 --\", \"BANKPAY:\" + 65 x \"a\", 12345",
+      "expected": "[false,false,false,false,false]",
+      "actual": "[false,false,false,false,false]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-26",
+      "file": "lib/qrValidators.ts",
+      "objective": "A valid QR payment body is cleaned and never contains an account number field",
+      "technique": "Equivalence partitioning (valid)",
+      "input": "{payload:\"BANKPAY:\"+32a, amount:\"12.5\", note:\"\", password, toAccountNumber:\"1000000003\"}",
+      "expected": "{\"ok\":true,\"value\":{\"token\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"amount\":\"12.50\",\"note\":null,\"password\":\"Test1234!\"}}",
+      "actual": "{\"ok\":true,\"value\":{\"token\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"amount\":\"12.50\",\"note\":null,\"password\":\"Test1234!\"}}",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-27",
+      "file": "lib/passwordValidators.ts",
+      "objective": "Change password: new password same as current, shorter than 8, or 73 characters is refused",
+      "technique": "Boundary value analysis",
+      "input": "new = current; new \"short\"; new 73 x \"a\"",
+      "expected": "[\"The new password must be different from the current one.\",\"The new password must have at least 8 characters (72 at most).\",\"The new password must have at least 8 characters (72 at most).\"]",
+      "actual": "[\"The new password must be different from the current one.\",\"The new password must have at least 8 characters (72 at most).\",\"The new password must have at least 8 characters (72 at most).\"]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-28",
+      "file": "lib/passwordValidators.ts",
+      "objective": "Change password: a different 8-character password is accepted",
+      "technique": "Boundary value analysis",
+      "input": "current \"OldPass123\", new \"NewPass12\" (8 characters)",
+      "expected": "true",
+      "actual": "true",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-29",
+      "file": "lib/adminPasswordValidators.ts",
+      "objective": "Admin reset: needs a new password of 8 to 72 characters and the admin's own password",
+      "technique": "Equivalence partitioning",
+      "input": "new \"short\"; no admin password; both valid",
+      "expected": "[\"The new password must have at least 8 characters (72 at most).\",\"Enter your own password to confirm.\",true]",
+      "actual": "[\"The new password must have at least 8 characters (72 at most).\",\"Enter your own password to confirm.\",true]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-30",
+      "file": "lib/customerActions.ts",
+      "objective": "Each customer status offers only the admin actions allowed for it",
+      "technique": "State-based testing",
+      "input": "actionsFor(\"ACTIVE\"), (\"BLOCKED\"), (\"DEACTIVATED\"), (\"DELETED\")",
+      "expected": "[[\"BLOCK_USER\",\"DEACTIVATE_USER\",\"DELETE_USER\"],[\"UNBLOCK_USER\",\"DELETE_USER\"],[\"BLOCK_USER\",\"REACTIVATE_USER\",\"DELETE_USER\"],[]]",
+      "actual": "[[\"BLOCK_USER\",\"DEACTIVATE_USER\",\"DELETE_USER\"],[\"UNBLOCK_USER\",\"DELETE_USER\"],[\"BLOCK_USER\",\"REACTIVATE_USER\",\"DELETE_USER\"],[]]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-31",
+      "file": "lib/customerActions.ts",
+      "objective": "Only known action names are accepted (stops injected action text)",
+      "technique": "Error guessing",
+      "input": "\"BLOCK_USER\", \"DROP TABLE users\", \"toString\", 5",
+      "expected": "[true,false,false,false]",
+      "actual": "[true,false,false,false]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-32",
+      "file": "lib/rateLimit.ts",
+      "objective": "After 5 wrong passwords the key is locked (about 15 minutes); after a success it is cleared",
+      "technique": "State-based testing",
+      "input": "recordFailure x4, then x1, then clearFailures",
+      "expected": "{\"after4\":0,\"after5Locked\":true,\"lockAtMost900\":true,\"afterClear\":0}",
+      "actual": "{\"after4\":0,\"after5Locked\":true,\"lockAtMost900\":true,\"afterClear\":0}",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-33",
+      "file": "lib/jwt.ts",
+      "objective": "A signed session token is verified and gives back the user id and role",
+      "technique": "Equivalence partitioning (valid)",
+      "input": "signSession(5,\"CUSTOMER\") then verifySession(token)",
+      "expected": "{\"userId\":5,\"role\":\"CUSTOMER\"}",
+      "actual": "{\"userId\":5,\"role\":\"CUSTOMER\"}",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-34",
+      "file": "lib/jwt.ts",
+      "objective": "A tampered token, a missing token and a token signed with another secret are all refused",
+      "technique": "Error guessing (security)",
+      "input": "last character of the token changed; undefined; token signed with a different secret",
+      "expected": "[null,null,null]",
+      "actual": "[null,null,null]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-35",
+      "file": "lib/jwt.ts",
+      "objective": "An expired token and a token with an unknown role are refused",
+      "technique": "Boundary value analysis (time)",
+      "input": "token that expired 1 hour ago; token with role SUPERUSER",
+      "expected": "[null,null]",
+      "actual": "[null,null]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-36",
+      "file": "lib/jwt.ts",
+      "objective": "Signing refuses to run when JWT_SECRET is shorter than 32 characters",
+      "technique": "Error guessing (configuration)",
+      "input": "JWT_SECRET = \"short\"",
+      "expected": "\"throws\"",
+      "actual": "\"throws\"",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-37",
+      "file": "lib/jwt.ts",
+      "objective": "Each role lands on its own home page after login",
+      "technique": "Equivalence partitioning",
+      "input": "homeFor(\"ADMIN\"), homeFor(\"CUSTOMER\")",
+      "expected": "[\"/admin/dashboard\",\"/dashboard\"]",
+      "actual": "[\"/admin/dashboard\",\"/dashboard\"]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-38",
+      "file": "bcryptjs (used in lib/auth.ts)",
+      "objective": "A password is stored as a bcrypt hash, never as plain text; the right password matches and a wrong one does not",
+      "technique": "Equivalence partitioning (security)",
+      "input": "bcrypt.hash(\"Test1234!\", 10); compare with right and wrong password",
+      "expected": "{\"startsWith2\":true,\"differsFromPassword\":true,\"rightMatches\":true,\"wrongMatches\":false}",
+      "actual": "{\"startsWith2\":true,\"differsFromPassword\":true,\"rightMatches\":true,\"wrongMatches\":false}",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-39",
+      "file": "lib/format.ts",
+      "objective": "Avatar initials: two names, one name and blank",
+      "technique": "Equivalence partitioning",
+      "input": "getInitials(\"Ayesha Rai\"), (\"Madonna\"), (\"   \")",
+      "expected": "[\"AR\",\"M\",\"?\"]",
+      "actual": "[\"AR\",\"M\",\"?\"]",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-40",
+      "file": "lib/format.ts",
+      "objective": "Chart axis values are tidy: empty data, 3200 and a counts chart",
+      "technique": "Boundary value analysis",
+      "input": "getNiceTicks(0), getNiceTicks(3200), getCountTicks(0), getCountTicks(7), formatAxisK(1500)",
+      "expected": "[[0,250,500,750,1000],[0,1000,2000,3000,4000],[0,1],[0,2,4,6,8],\"1.5K\"]",
+      "actual": "[[0,250,500,750,1000],[0,1000,2000,3000,4000],[0,1],[0,2,4,6,8],\"1.5K\"]",
+      "status": "Pass"
+    }
+  ]
+}

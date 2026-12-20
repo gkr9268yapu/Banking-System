@@ -1,0 +1,15 @@
+Card Name,List,Priority,Sprint,Description
+US-01 Secure login and logout (3),Done,High,Sprint 1,"Login, JWT, lockout"
+US-02 Customer dashboard (5),Done,High,Sprint 1,"Balance, charts, copy account number"
+US-03 Transfer by account number (8),Done,High,Sprint 1,Atomic transfer
+US-04 Transaction history and filter (5),Done,High,Sprint 1,Filter list
+US-05 QR Pay (8),Done,Medium,Sprint 2,"My QR, scanner, pay"
+US-06 Admin manages customers (8),Done,High,Sprint 2,"Create, search, status actions"
+US-07 Admin deposit and withdraw (5),Done,High,Sprint 2,Cash with audit
+US-08 Admin dashboard and audit log (5),Done,Medium,Sprint 2,Totals and log
+US-09 Change password and admin reset (5),Done,Medium,Sprint 3,Own password; reset by admin
+US-10 Customer support page (8),Sprint 4 To Do,Medium,Sprint 4,"Contact, feedback, reports, bank details"
+DOC Requirements spec and stakeholder analysis (3),Sprint 4 To Do,High,Sprint 4,/requirements
+DOC UML diagrams (5),Sprint 4 To Do,High,Sprint 4,/design
+TEST Test cases in Excel and UAT (5),Sprint 4 To Do,High,Sprint 4,/testing
+"REPO Branch, commits and merged pull request (2)",Sprint 4 To Do,High,Sprint 4,docs/project-documentation

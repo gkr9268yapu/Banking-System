@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+title GKR Bank - Architecture and Deployment
+node "User device" {
+  [Browser or installed PWA\n(iPhone, Android, laptop)] as B
+  [Service worker\n(offline page only)] as SW
+}
+cloud "Vercel" {
+  [Next.js 16 App Router\nserver components] as SC
+  [API routes\n(JWT check, validation, rate limit)] as API
+  [proxy.ts\n(route guard)] as PX
+}
+database "TiDB Cloud\n(MySQL compatible)" as DB {
+  [users] 
+  [accounts]
+  [transactions]
+  [qr_codes]
+  [admin_audit_log]
+}
+B --> PX : HTTPS
+PX --> SC
+B --> API : HTTPS fetch (cookie gkr_session)
+SC --> DB : mysql2, parameterized queries
+API --> DB : mysql2, transactions
+B .. SW
+@enduml

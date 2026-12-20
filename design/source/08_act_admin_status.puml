@@ -1,0 +1,20 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+title Activity Diagram - Admin changes a customer's status
+start
+:Admin opens a customer's page;
+:System lists only actions allowed for the current status;
+:Admin picks an action (block, unblock, deactivate, reactivate, delete);
+:Admin confirms;
+:Begin transaction;
+:Update users.status;
+:Insert admin_audit_log row;
+:Commit;
+:Show updated status;
+note right
+ The customer's next request
+ is refused unless status is ACTIVE
+end note
+stop
+@enduml
